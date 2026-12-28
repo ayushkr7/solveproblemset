@@ -5,3 +5,4 @@ package-lock.json
 src/data/a2zproblemset.ts
 src/data/striver180problemset.ts
 src/data/neetcodeBlind75.ts
+src/data/topic-sheets/

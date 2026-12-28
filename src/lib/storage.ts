@@ -15,6 +15,10 @@ export const STORAGE_KEYS = {
   customSheetPrefix: `${STORAGE_PREFIX}:sheet:`,
   customSheet: (id: string) => `${STORAGE_PREFIX}:sheet:${id}`,
   setView: `${STORAGE_PREFIX}:set-view`,
+  /** Solved, review and note marks on the topic sheets. Not under customSheetPrefix ("sheet:"). */
+  sheetProgress: `${STORAGE_PREFIX}:topic-progress`,
+  /** Which topics are open on a topic sheet. */
+  openTopics: (sheet: string) => `${STORAGE_PREFIX}:open-topics:${sheet}`,
 } as const;
 
 export class StorageWriteError extends Error {

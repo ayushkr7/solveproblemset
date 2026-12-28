@@ -14,7 +14,7 @@ npm run typecheck
 
 ```
 src/
-  app/                    routes: / (landing), /create, /sets, /sets/[id]
+  app/                    routes: / (landing), /create, /sets, /sets/[id], /dsa-sheet, /cp-sheet
     api/sources/          GET /api/sources/leetcode, /api/sources/codeforces (server-side fetch + cache)
   components/             shared UI (header, theme toggle, confirm dialog, badges)
     ui/                   shadcn/ui-style components on Base UI (@base-ui/react): button, dialog,
@@ -24,16 +24,20 @@ src/
     create/               problem-set form, adding custom sheets
     sets/                 previous-sets listing
     set-detail/           timer panel, problems table, detail page
+    topic-sheet/          the DSA and CP sheet pages: filters, topic tree, problem rows
   data/
     sheets.ts             problem-source registry (add new sheets here)
     a2zproblemset.ts      Striver A2Z problems (source of truth)
     striver180problemset.ts  Striver 180 problems (source of truth)
     neetcodeBlind75.ts    NeetCode Blind 75 problems (source of truth)
     problems.ts           maps those files onto CatalogProblem
+    topic-sheets/         DSA and CP sheets, problems grouped by topic (source of truth)
   hooks/                  useProblemSets / useProblemSet / useCustomSheets (external stores), useWorkbookPicker, useNow
   lib/
     timer.ts              pure session/timing logic (fully unit-tested)
     problem-sets.ts       localStorage repository + subscribable store
+    topic-sheet.ts        topic-sheet data shape, problem ids, topic tree
+    sheet-progress.ts     solved / review / note marks on the topic sheets (store, merge, filters)
     generate.ts           validation, sampling (by difficulty or rating), set construction
     sources/              live sources: leetcode.ts, codeforces.ts (fetch + quality filter), cache.ts, serve.ts
     storage.ts, theme.ts, format.ts, types.ts
@@ -53,6 +57,14 @@ tests/                    timer, excel, drive, sources (bundled sheets), live-so
 ## Storage
 
 Each set is stored under its own key, `solve-problemset:set:<uuid>`, so sets are independent. The theme is stored under `solve-problemset:theme`. Data saved before the rename (`blueprint-dsa:*`) is moved to these keys the first time the app touches storage. Saved data is validated when it's read, and the record carries a `schemaVersion` for future migrations. Changes made in other tabs sync through the `storage` event.
+
+## DSA and CP sheets
+
+`/dsa-sheet` and `/cp-sheet` list problems by topic, based on the problem pages of the [DSA & CP Notes](https://dsa-cp-notes.krayush-ak.workers.dev) site. They are separate from problem sets and have no timer.
+
+- The lists are `src/data/topic-sheets/dsa.ts` and `cp.ts`. A topic holds either subtopics or problems. A problem's optional `rating` is its Codeforces rating, LeetCode contest rating or difficulty, or estimated AtCoder difficulty (`~1459`).
+- A problem's id comes from its URL, query string included. The same problem under several topics, or in both sheets, shares one solved mark, review mark and note, and is counted once.
+- Progress is stored under `solve-problemset:topic-progress`. **Progress data** exports and imports it as JSON, in the same format as the notes site's tracker, so progress from there can be imported. Importing merges with what's saved.
 
 ## Excel import / export
 

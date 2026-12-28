@@ -10,6 +10,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: page("/") },
     { url: page("/create") },
+    { url: page("/dsa-sheet") },
+    { url: page("/cp-sheet") },
     { url: page(LEGAL_LINKS.privacy), lastModified: LEGAL_UPDATED.iso },
     { url: page(LEGAL_LINKS.terms), lastModified: LEGAL_UPDATED.iso },
   ];

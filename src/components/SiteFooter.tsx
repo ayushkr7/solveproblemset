@@ -23,6 +23,8 @@ export function SiteFooter() {
         <nav aria-label="Footer" className={styles.links}>
           <Link href="/create">Create a set</Link>
           <Link href="/sets">Previous sets</Link>
+          <Link href="/dsa-sheet">DSA sheet</Link>
+          <Link href="/cp-sheet">CP sheet</Link>
           <a href={SITE.repoUrl} target="_blank" rel="noopener noreferrer">
             GitHub
             <ExternalIcon className={styles.ext} />

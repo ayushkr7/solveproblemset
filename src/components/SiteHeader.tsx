@@ -9,6 +9,8 @@ import styles from "./SiteHeader.module.css";
 const NAV = [
   { href: "/create", label: "Create", long: "Create set" },
   { href: "/sets", label: "My sets", long: "My sets" },
+  { href: "/dsa-sheet", label: "DSA", long: "DSA sheet" },
+  { href: "/cp-sheet", label: "CP", long: "CP sheet" },
 ];
 
 export function Logo() {

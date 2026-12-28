@@ -1,6 +1,9 @@
 import { SHEETS } from "@/data/sheets";
+import { CP_SHEET } from "@/data/topic-sheets/cp";
+import { DSA_SHEET } from "@/data/topic-sheets/dsa";
 import { DRIVE_ENABLED } from "@/lib/drive/config";
 import { SITE } from "@/lib/site";
+import { buildTree } from "@/lib/topic-sheet";
 
 // Built once at build time, like the landing page, so sheet counts stay current.
 export const dynamic = "force-static";
@@ -24,6 +27,9 @@ export async function GET() {
   const live = await describe(SHEETS.filter((s) => s.kind === "live"));
   const curated = await describe(SHEETS.filter((s) => s.kind === "sheet"));
 
+  const dsa = buildTree(DSA_SHEET).ids.length;
+  const cp = buildTree(CP_SHEET).ids.length;
+
   const backup = DRIVE_ENABLED
     ? "Sets can be exported to and imported from an Excel file or the user's own Google Drive."
     : "Sets can be exported to and imported from an Excel file.";
@@ -40,6 +46,8 @@ export async function GET() {
 
 - [Home](${page("/")}): Overview of features, the timing model and problem sources
 - [Create a problem set](${page("/create")}): Choose a source and a difficulty mix or rating range, then generate a set
+- [DSA sheet](${page("/dsa-sheet")}): ${dsa} data structures and algorithms problems grouped by topic, with solved, review and note tracking
+- [CP sheet](${page("/cp-sheet")}): ${cp} competitive programming problems grouped by topic, with the same tracking
 - [Previous sets](${page("/sets")}): Sets saved in this browser, with completion and per-problem times
 
 ## Problem sources

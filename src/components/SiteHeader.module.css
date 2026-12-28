@@ -119,3 +119,15 @@
     padding: 0 14px;
   }
 }
+
+/* Four links and the theme toggle have to fit a small phone. */
+@media (max-width: 479px) {
+  .link {
+    padding: 0 6px;
+    letter-spacing: 0.04em;
+  }
+
+  .divider {
+    margin: 0 4px;
+  }
+}

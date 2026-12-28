@@ -44,7 +44,8 @@ const SECTIONS: LegalSection[] = [
         <ul>
           <li>your problem sets, including their names, selected sources, problems and completion status;</li>
           <li>custom problem sheets you add, including their names, file names and problems;</li>
-          <li>your practice timings and timer state; and</li>
+          <li>your practice timings and timer state;</li>
+          <li>your progress on the DSA and CP sheets, including solved and review marks and notes; and</li>
           <li>your display preference (light or dark theme).</li>
         </ul>
         <p>
